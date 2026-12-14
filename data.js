@@ -104,19 +104,19 @@ window.DIETA_DATA = {
   ],
 
   defaultWeeklyPlan: [
-    { dayId: "seg", dayName: "Segunda", lunch: "Frango desfiado + arroz/feijão", dinner: "Acém moído + mandioca" },
-    { dayId: "ter", dayName: "Terça", lunch: "Frango desfiado + arroz/feijão", dinner: "Lombo suíno + arroz/feijão" },
-    { dayId: "qua", dayName: "Quarta", lunch: "Acém moído + arroz/feijão", dinner: "Frango desfiado + macarrão" },
-    { dayId: "qui", dayName: "Quinta", lunch: "Lombo suíno + arroz/feijão", dinner: "Acém moído + mandioca" },
-    { dayId: "sex", dayName: "Sexta", lunch: "Frango desfiado + arroz/feijão", dinner: "Lombo suíno + macarrão" },
-    { dayId: "sab", dayName: "Sábado", lunch: "Acém moído + arroz/feijão", dinner: "Refeição livre moderada" },
+    { dayId: "seg", dayName: "Segunda", lunch: "Frango desfiado + arroz e legumes", dinner: "Acém moído + mandioca" },
+    { dayId: "ter", dayName: "Terça", lunch: "Frango desfiado + arroz e legumes", dinner: "Lombo suíno + arroz e legumes" },
+    { dayId: "qua", dayName: "Quarta", lunch: "Acém moído + arroz e legumes", dinner: "Frango desfiado + macarrão" },
+    { dayId: "qui", dayName: "Quinta", lunch: "Lombo suíno + arroz e legumes", dinner: "Acém moído + mandioca" },
+    { dayId: "sex", dayName: "Sexta", lunch: "Frango desfiado + arroz e legumes", dinner: "Lombo suíno + macarrão" },
+    { dayId: "sab", dayName: "Sábado", lunch: "Acém moído + arroz e legumes", dinner: "Refeição livre moderada" },
     { dayId: "dom", dayName: "Domingo", lunch: "Frango ou lombo fresco + salada", dinner: "Marmita nova (mutirão)" }
   ],
 
   weeklyMealOptions: [
-    "Frango desfiado + arroz/feijão",
-    "Acém moído + arroz/feijão",
-    "Lombo suíno + arroz/feijão",
+    "Frango desfiado + arroz e legumes",
+    "Acém moído + arroz e legumes",
+    "Lombo suíno + arroz e legumes",
     "Acém moído + mandioca",
     "Frango desfiado + mandioca",
     "Frango desfiado + macarrão",
@@ -164,6 +164,12 @@ window.DIETA_DATA = {
       text: "Feira livre na Rua Imburana (T-21). Bom dia para fechar as compras da feira e do atacarejo antes do domingo."
     }
   ],
+
+  beanModes: {
+    sem_feijao: { id: "sem_feijao", label: "Sem feijão" },
+    lentilha: { id: "lentilha", label: "Lentilha" },
+    feijao: { id: "feijao", label: "Com feijão" }
+  },
 
   meals: [
     {
@@ -279,39 +285,37 @@ window.DIETA_DATA = {
       id: "almoco",
       timeLabel: "12:00",
       title: "Almoço (Marmita 1)",
-      prepTime: "2 min (micro-ondas)",
+      prepTime: "5 min (frigideira)",
       tip: "Tempere a salada com limão, vinagre, sal e orégano. No preparo, use apenas 1 colher de chá de óleo por porção.",
       options: [
         {
           id: "almoco_frango",
           label: "Frango desfiado",
           ele: {
-            kcal: 708,
-            protein: 57,
+            kcal: 715,
+            protein: 56,
             cooked: [
-              "200g arroz cozido",
-              "120g feijão cozido",
-              "160g peito de frango desfiado",
+              "260g arroz cozido",
+              "180g peito de frango desfiado",
               "150g legumes/salada (repolho, cenoura, abóbora ou chuchu)"
             ],
             raw: [
-              "~75g arroz cru + ~35g feijão cru",
-              "~210g peito de frango cru",
+              "~100g arroz cru",
+              "~235g peito de frango cru",
               "~180g legumes crus variados"
             ]
           },
           ela: {
-            kcal: 520,
-            protein: 38,
+            kcal: 525,
+            protein: 37,
             cooked: [
-              "160g arroz cozido",
-              "100g feijão cozido",
-              "100g peito de frango desfiado",
+              "210g arroz cozido",
+              "115g peito de frango desfiado",
               "120g legumes/salada"
             ],
             raw: [
-              "~60g arroz cru + ~30g feijão cru",
-              "~130g peito de frango cru",
+              "~80g arroz cru",
+              "~150g peito de frango cru",
               "~145g legumes crus variados"
             ]
           }
@@ -323,14 +327,13 @@ window.DIETA_DATA = {
             kcal: 745,
             protein: 52,
             cooked: [
-              "200g arroz cozido",
-              "120g feijão cozido",
-              "160g acém limpo moído refogado",
+              "260g arroz cozido",
+              "180g acém limpo moído refogado",
               "150g legumes/salada"
             ],
             raw: [
-              "~75g arroz cru + ~35g feijão cru",
-              "~210g acém bovino limpo moído cru",
+              "~100g arroz cru",
+              "~235g acém bovino limpo moído cru",
               "~180g legumes crus variados"
             ]
           },
@@ -338,14 +341,13 @@ window.DIETA_DATA = {
             kcal: 545,
             protein: 35,
             cooked: [
-              "160g arroz cozido",
-              "100g feijão cozido",
-              "100g acém limpo moído refogado",
+              "210g arroz cozido",
+              "115g acém limpo moído refogado",
               "120g legumes/salada"
             ],
             raw: [
-              "~60g arroz cru + ~30g feijão cru",
-              "~130g acém bovino limpo moído cru",
+              "~80g arroz cru",
+              "~150g acém bovino limpo moído cru",
               "~145g legumes crus variados"
             ]
           }
@@ -354,32 +356,30 @@ window.DIETA_DATA = {
           id: "almoco_lombo",
           label: "Lombo suíno",
           ele: {
-            kcal: 725,
-            protein: 55,
+            kcal: 730,
+            protein: 54,
             cooked: [
-              "200g arroz cozido",
-              "120g feijão cozido",
-              "160g lombo suíno assado em fatias",
+              "260g arroz cozido",
+              "180g lombo suíno assado em fatias",
               "150g legumes/salada"
             ],
             raw: [
-              "~75g arroz cru + ~35g feijão cru",
-              "~210g lombo suíno limpo cru",
+              "~100g arroz cru",
+              "~235g lombo suíno limpo cru",
               "~180g legumes crus variados"
             ]
           },
           ela: {
             kcal: 530,
-            protein: 37,
+            protein: 36,
             cooked: [
-              "160g arroz cozido",
-              "100g feijão cozido",
-              "100g lombo suíno assado",
+              "210g arroz cozido",
+              "115g lombo suíno assado",
               "120g legumes/salada"
             ],
             raw: [
-              "~60g arroz cru + ~30g feijão cru",
-              "~130g lombo suíno limpo cru",
+              "~80g arroz cru",
+              "~150g lombo suíno limpo cru",
               "~145g legumes crus variados"
             ]
           }
@@ -455,37 +455,37 @@ window.DIETA_DATA = {
       id: "jantar",
       timeLabel: "20:30",
       title: "Jantar (Marmita 2)",
-      prepTime: "2 min",
-      tip: "Alternar entre arroz/feijão, mandioca e macarrão ajuda a variar a semana mantendo o total calórico.",
+      prepTime: "5 min (frigideira)",
+      tip: "Alternar entre arroz, mandioca e macarrão ajuda a variar a semana mantendo o total calórico.",
       options: [
         {
           id: "jantar_arroz",
-          label: "Arroz e feijão",
+          label: "Arroz e legumes",
           ele: {
-            kcal: 641,
+            kcal: 645,
             protein: 51,
             cooked: [
-              "180g arroz cozido + 100g feijão cozido",
-              "150g proteína pronta (frango, sobrecoxa s/ pele, lombo ou acém)",
+              "230g arroz cozido",
+              "170g proteína pronta (frango, sobrecoxa s/ pele, lombo ou acém)",
               "150g legumes/salada"
             ],
             raw: [
-              "~68g arroz cru + ~30g feijão cru",
-              "~200g carne/frango cru",
+              "~88g arroz cru",
+              "~220g carne/frango cru",
               "~180g legumes crus"
             ]
           },
           ela: {
-            kcal: 480,
+            kcal: 485,
             protein: 34,
             cooked: [
-              "150g arroz cozido + 80g feijão cozido",
-              "90g proteína pronta (frango, sobrecoxa s/ pele, lombo ou acém)",
+              "200g arroz cozido",
+              "105g proteína pronta (frango, sobrecoxa s/ pele, lombo ou acém)",
               "120g legumes/salada"
             ],
             raw: [
-              "~56g arroz cru + ~24g feijão cru",
-              "~120g carne/frango cru",
+              "~76g arroz cru",
+              "~140g carne/frango cru",
               "~145g legumes crus"
             ]
           }
@@ -494,30 +494,30 @@ window.DIETA_DATA = {
           id: "jantar_mandioca",
           label: "Mandioca / batata-doce",
           ele: {
-            kcal: 635,
-            protein: 48,
+            kcal: 640,
+            protein: 50,
             cooked: [
-              "220g mandioca ou batata-doce cozida",
-              "150g proteína pronta",
+              "280g mandioca ou batata-doce cozida",
+              "170g proteína pronta",
               "150g legumes/salada"
             ],
             raw: [
-              "~240g mandioca descascada ou batata-doce crua",
-              "~200g carne/frango cru",
+              "~305g mandioca descascada ou batata-doce crua",
+              "~220g carne/frango cru",
               "~180g legumes crus"
             ]
           },
           ela: {
-            kcal: 470,
-            protein: 31,
+            kcal: 475,
+            protein: 32,
             cooked: [
-              "180g mandioca ou batata-doce cozida",
-              "90g proteína pronta",
+              "240g mandioca ou batata-doce cozida",
+              "105g proteína pronta",
               "120g legumes/salada"
             ],
             raw: [
-              "~195g mandioca descascada ou batata-doce crua",
-              "~120g carne/frango cru",
+              "~260g mandioca descascada ou batata-doce crua",
+              "~140g carne/frango cru",
               "~145g legumes crus"
             ]
           }
@@ -526,30 +526,30 @@ window.DIETA_DATA = {
           id: "jantar_macarrao",
           label: "Macarrão",
           ele: {
-            kcal: 650,
-            protein: 50,
+            kcal: 655,
+            protein: 51,
             cooked: [
-              "180g macarrão cozido",
-              "150g acém moído refogado ou frango",
+              "230g macarrão cozido",
+              "170g acém moído refogado ou frango",
               "150g legumes/salada"
             ],
             raw: [
-              "~75g macarrão cru",
-              "~200g acém moído ou frango cru",
+              "~95g macarrão cru",
+              "~220g acém moído ou frango cru",
               "~180g legumes crus"
             ]
           },
           ela: {
-            kcal: 495,
-            protein: 32,
+            kcal: 500,
+            protein: 33,
             cooked: [
-              "170g macarrão cozido",
-              "90g acém moído ou frango",
+              "210g macarrão cozido",
+              "105g acém moído ou frango",
               "120g legumes/salada"
             ],
             raw: [
-              "~70g macarrão cru",
-              "~120g acém moído ou frango cru",
+              "~88g macarrão cru",
+              "~140g acém moído ou frango cru",
               "~145g legumes crus"
             ]
           }
@@ -574,7 +574,7 @@ window.DIETA_DATA = {
     {
       id: "mes_cheio",
       label: "Mês cheio (30d)",
-      sublabel: "Base R$ 998,55",
+      sublabel: "Base R$ 986,50",
       days: 30
     }
   ],
@@ -606,7 +606,7 @@ window.DIETA_DATA = {
       market: "atacadao",
       unit: "kg",
       unitPrice: 12.50,
-      qty: { semana: 2.5, restante_mes: 6.5, mes_cheio: 11 },
+      qty: { semana: 3, restante_mes: 7.5, mes_cheio: 12.5 },
       step: 0.5,
       weeklyFresh: false,
       note: "Pacote fechado de atacado ou peito com osso sai mais em conta que bandeja."
@@ -654,22 +654,10 @@ window.DIETA_DATA = {
       market: "atacadao",
       unit: "kg",
       unitPrice: 4.60,
-      qty: { semana: 2, restante_mes: 5, mes_cheio: 7 },
+      qty: { semana: 2.5, restante_mes: 6, mes_cheio: 9 },
       step: 1,
       weeklyFresh: false,
       note: "Pacote de 5 kg fica em torno de R$ 23,00."
-    },
-    {
-      id: "feijao",
-      name: "Feijão carioca ou preto",
-      category: "graos",
-      market: "atacadao",
-      unit: "pct 1kg",
-      unitPrice: 8.00,
-      qty: { semana: 1, restante_mes: 3, mes_cheio: 5 },
-      step: 1,
-      weeklyFresh: false,
-      note: "Cozinhar 1 kg na pressão e congelar em porções."
     },
     {
       id: "flocao_cuscuz",
@@ -1013,7 +1001,7 @@ window.DIETA_DATA = {
     },
     {
       id: "potes_marmita",
-      name: "Potes plásticos p/ marmita freezer/micro-ondas (pct 10 a 12 un)",
+      name: "Potes plásticos p/ marmita (freezer, pct 10 a 12 un)",
       category: "mudanca_utensilios",
       market: "atacadao",
       unit: "pct",
@@ -1041,8 +1029,8 @@ window.DIETA_DATA = {
     {
       id: "step_1",
       time: "00:00 - 00:15",
-      title: "1. Feijão e peito de frango no fogo",
-      desc: "Coloque o feijão (deixado de molho) na pressão. Em outra panela, cozinhe o peito de frango com alho, cebola, colorau/páprica e açafrão."
+      title: "1. Peito de frango e arroz no fogo",
+      desc: "Coloque o peito de frango para cozinhar na pressão com alho, cebola, colorau/páprica e açafrão enquanto prepara o arroz em panela grande."
     },
     {
       id: "step_2",
@@ -1076,7 +1064,7 @@ window.DIETA_DATA = {
       badge: "Secos, ovos e limpeza",
       title: "Atacadão Ji-Paraná",
       locations: ["Av. Transcontinental, 2799 - Bairro Riachuelo"],
-      strategy: "Melhor custo-benefício para compra pesada: arroz 5 kg, feijão, flocão de milho, macarrão, óleo, café, cartelas com 30 ovos, leite em fardo, pacotes fechados de frango congelado e limpeza/higiene.",
+      strategy: "Melhor custo-benefício para compra pesada: arroz 5 kg, flocão de milho, macarrão, óleo, café, cartelas com 30 ovos, leite em fardo, pacotes fechados de frango congelado e limpeza/higiene.",
       bestDays: "1x no mês ou quinzenal p/ ovos e leite",
       links: []
     },

@@ -1,4 +1,4 @@
-const CACHE_NAME = "rotina-mercado-v4";
+const CACHE_NAME = "rotina-mercado-v6";
 const ASSETS = [
   "./",
   "./index.html",

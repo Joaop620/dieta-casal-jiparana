@@ -1,6 +1,7 @@
 (function () {
   "use strict";
 
+  var STORAGE_KEY_V3 = "dieta_casal_jiparana_v3";
   var STORAGE_KEY_V2 = "dieta_casal_jiparana_v2";
   var STORAGE_KEY_V1 = "dieta_casal_jiparana_v1";
   var DATA = window.DIETA_DATA;
@@ -78,6 +79,7 @@
       purchaseHistory: [],
       dietView: "both",
       dietWeightMode: "cooked",
+      beanMode: "sem_feijao",
       selectedMealOptions: {
         cafe: "cafe_cuscuz",
         almoco: "almoco_frango",
@@ -112,9 +114,19 @@
   function loadState() {
     var def = createDefaultState();
     try {
-      var raw = localStorage.getItem(STORAGE_KEY_V2) || localStorage.getItem(STORAGE_KEY_V1);
+      var rawV3 = localStorage.getItem(STORAGE_KEY_V3);
+      var raw = rawV3 || localStorage.getItem(STORAGE_KEY_V2) || localStorage.getItem(STORAGE_KEY_V1);
       if (!raw) return def;
       var parsed = JSON.parse(raw);
+      var migratedWeekly = Array.isArray(parsed.weeklyPlan) && parsed.weeklyPlan.length === 7 ? parsed.weeklyPlan : def.weeklyPlan;
+      if (!rawV3) {
+        migratedWeekly = migratedWeekly.map(function (d) {
+          return Object.assign({}, d, {
+            lunch: String(d.lunch || "").replace(/arroz\/feijão/gi, "arroz e legumes"),
+            dinner: String(d.dinner || "").replace(/arroz\/feijão/gi, "arroz e legumes")
+          });
+        });
+      }
       return {
         theme: parsed.theme === "dark" ? "dark" : "light",
         activeTab: parsed.activeTab || def.activeTab,
@@ -137,6 +149,7 @@
         purchaseHistory: Array.isArray(parsed.purchaseHistory) ? parsed.purchaseHistory : [],
         dietView: parsed.dietView || "both",
         dietWeightMode: parsed.dietWeightMode || "cooked",
+        beanMode: rawV3 && ["sem_feijao", "lentilha", "feijao"].indexOf(parsed.beanMode) >= 0 ? parsed.beanMode : "sem_feijao",
         selectedMealOptions: Object.assign({}, def.selectedMealOptions, parsed.selectedMealOptions || {}),
         mealsDoneToday: parsed.mealsDoneToday || {},
         openRecipes: parsed.openRecipes || {},
@@ -145,7 +158,7 @@
         targetWeightsKg: Object.assign({}, def.targetWeightsKg, parsed.targetWeightsKg || {}),
         weightLog: Array.isArray(parsed.weightLog) && parsed.weightLog.length ? parsed.weightLog : def.weightLog,
         streakDays: Number(parsed.streakDays) || 0,
-        weeklyPlan: Array.isArray(parsed.weeklyPlan) && parsed.weeklyPlan.length === 7 ? parsed.weeklyPlan : def.weeklyPlan,
+        weeklyPlan: migratedWeekly,
         prepDays: [3, 5, 7].indexOf(Number(parsed.prepDays)) >= 0 ? Number(parsed.prepDays) : 5,
         prepStepsDone: parsed.prepStepsDone || {}
       };
@@ -158,7 +171,7 @@
 
   function saveState() {
     try {
-      localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(state));
+      localStorage.setItem(STORAGE_KEY_V3, JSON.stringify(state));
     } catch (e) {
       // ignora erro de storage
     }
@@ -890,11 +903,63 @@
 
       var weightKey = state.dietWeightMode === "raw" ? "raw" : "cooked";
 
+      function applyBeanModeLine(line, personKey) {
+        if (state.beanMode === "sem_feijao") return line;
+        var legLabel = state.beanMode === "lentilha" ? "lentilha" : "feijão";
+        if (meal.id === "almoco") {
+          if (weightKey === "raw") {
+            if (/arroz cru/i.test(line)) {
+              return personKey === "ele" ? "~75g arroz cru + ~35g " + legLabel + " cru" : "~60g arroz cru + ~30g " + legLabel + " cru";
+            }
+            if (/235g|150g/.test(line) && /cru/i.test(line)) {
+              return personKey === "ele"
+                ? line.replace(/~235g/, "~210g")
+                : line.replace(/~150g/, "~130g");
+            }
+          } else {
+            if (/arroz cozido/i.test(line)) {
+              return personKey === "ele"
+                ? "200g arroz cozido + 120g " + legLabel + " cozida"
+                : "160g arroz cozido + 100g " + legLabel + " cozida";
+            }
+            if (/180g|115g/.test(line)) {
+              return personKey === "ele"
+                ? line.replace(/180g/, "160g")
+                : line.replace(/115g/, "100g");
+            }
+          }
+        }
+        if (meal.id === "jantar" && opt.id === "jantar_arroz") {
+          if (weightKey === "raw") {
+            if (/arroz cru/i.test(line)) {
+              return personKey === "ele" ? "~68g arroz cru + ~30g " + legLabel + " cru" : "~56g arroz cru + ~24g " + legLabel + " cru";
+            }
+            if (/220g|140g/.test(line) && /cru/i.test(line)) {
+              return personKey === "ele"
+                ? line.replace(/~220g/, "~200g")
+                : line.replace(/~140g/, "~120g");
+            }
+          } else {
+            if (/arroz cozido/i.test(line)) {
+              return personKey === "ele"
+                ? "180g arroz cozido + 100g " + legLabel + " cozida"
+                : "150g arroz cozido + 80g " + legLabel + " cozida";
+            }
+            if (/170g|105g/.test(line)) {
+              return personKey === "ele"
+                ? line.replace(/170g/, "150g")
+                : line.replace(/105g/, "90g");
+            }
+          }
+        }
+        return line;
+      }
+
       function buildPortionBox(personKey, label) {
         var data = opt[personKey];
         var listHtml = data[weightKey]
           .map(function (line) {
-            return "<li>" + escapeHtml(line) + "</li>";
+            return "<li>" + escapeHtml(applyBeanModeLine(line, personKey)) + "</li>";
           })
           .join("");
         return (
@@ -947,6 +1012,9 @@
     });
     document.querySelectorAll("#diet-weight-segmented .seg-btn").forEach(function (btn) {
       btn.classList.toggle("is-active", btn.getAttribute("data-weight") === state.dietWeightMode);
+    });
+    document.querySelectorAll("#diet-bean-segmented .seg-btn").forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-bean") === state.beanMode);
     });
   }
 
@@ -1187,10 +1255,15 @@
     });
 
     var totalPotes = days * 4;
-    var rawMeatKg = roundQty(days * 0.66);
-    var rawRiceKg = roundQty(days * 0.25);
+    var isNoBean = state.beanMode === "sem_feijao";
+    var rawMeatKg = roundQty(days * (isNoBean ? 0.75 : 0.66));
+    var rawRiceKg = roundQty(days * (isNoBean ? 0.34 : 0.25));
     var rawBeansKg = roundQty(days * 0.12);
     var rawVeggiesKg = roundQty(days * 0.65);
+
+    var beanStatHtml = isNoBean
+      ? '<div class="prep-stat"><span>Mandioca / macarrão</span><strong>' + roundQty(days * 0.5).toFixed(1).replace(".", ",") + ' kg</strong><small>Alternativa para os jantares</small></div>'
+      : '<div class="prep-stat"><span>' + (state.beanMode === "lentilha" ? "Lentilha crua" : "Feijão cru") + '</span><strong>' + rawBeansKg.toFixed(2).replace(".", ",") + ' kg</strong><small>Rende ~' + roundQty(rawBeansKg * 3.1).toFixed(1).replace(".", ",") + " kg cozido</small></div>";
 
     var calcGrid = document.getElementById("prep-calc-grid");
     if (calcGrid) {
@@ -1198,8 +1271,42 @@
         '<div class="prep-stat"><span>Total de marmitas</span><strong>' + totalPotes + ' potes</strong><small>' + (days * 2) + " dele + " + (days * 2) + " dela</small></div>" +
         '<div class="prep-stat"><span>Carnes / frango cru</span><strong>' + rawMeatKg.toFixed(1).replace(".", ",") + ' kg</strong><small>' + roundQty(rawMeatKg * 0.6).toFixed(1).replace(".", ",") + " kg frango + " + roundQty(rawMeatKg * 0.4).toFixed(1).replace(".", ",") + " kg acém/lombo</small></div>" +
         '<div class="prep-stat"><span>Arroz cru</span><strong>' + rawRiceKg.toFixed(2).replace(".", ",") + ' kg</strong><small>Rende ~' + roundQty(rawRiceKg * 2.75).toFixed(1).replace(".", ",") + " kg cozido</small></div>" +
-        '<div class="prep-stat"><span>Feijão cru</span><strong>' + rawBeansKg.toFixed(2).replace(".", ",") + ' kg</strong><small>Rende ~' + roundQty(rawBeansKg * 3.1).toFixed(1).replace(".", ",") + " kg cozido</small></div>" +
+        beanStatHtml +
         '<div class="prep-stat"><span>Legumes e raízes</span><strong>' + rawVeggiesKg.toFixed(1).replace(".", ",") + ' kg</strong><small>Repolho, cenoura, abóbora, mandioca</small></div>';
+    }
+
+    var scaleEl = document.getElementById("scale-labels-grid");
+    if (scaleEl) {
+      var eleAlmoco = state.beanMode === "sem_feijao"
+        ? "260g arroz + <strong>180g carne/frango</strong> + 150g legumes (sem feijão)"
+        : state.beanMode === "lentilha"
+          ? "200g arroz + 120g lentilha + <strong>160g carne/frango</strong> + 150g legumes"
+          : "200g arroz + 120g feijão + <strong>160g carne/frango</strong> + 150g legumes";
+      var eleJantar = state.beanMode === "sem_feijao"
+        ? "230g arroz <em>(ou 280g mandioca / 230g macarrão)</em> + <strong>170g carne/frango</strong> + 150g legumes"
+        : state.beanMode === "lentilha"
+          ? "180g arroz + 100g lentilha <em>(ou 220g mandioca / 180g macarrão)</em> + <strong>150g carne/frango</strong> + 150g legumes"
+          : "180g arroz + 100g feijão <em>(ou 220g mandioca / 180g macarrão)</em> + <strong>150g carne/frango</strong> + 150g legumes";
+      var elaAlmoco = state.beanMode === "sem_feijao"
+        ? "210g arroz + <strong>115g carne/frango</strong> + 120g legumes (sem feijão)"
+        : state.beanMode === "lentilha"
+          ? "160g arroz + 100g lentilha + <strong>100g carne/frango</strong> + 120g legumes"
+          : "160g arroz + 100g feijão + <strong>100g carne/frango</strong> + 120g legumes";
+      var elaJantar = state.beanMode === "sem_feijao"
+        ? "200g arroz <em>(ou 240g mandioca / 210g macarrão)</em> + <strong>105g carne/frango</strong> + 120g legumes"
+        : state.beanMode === "lentilha"
+          ? "150g arroz + 80g lentilha <em>(ou 180g mandioca / 170g macarrão)</em> + <strong>90g carne/frango</strong> + 120g legumes"
+          : "150g arroz + 80g feijão <em>(ou 180g mandioca / 170g macarrão)</em> + <strong>90g carne/frango</strong> + 120g legumes";
+
+      scaleEl.innerHTML =
+        '<div class="scale-box">' +
+          '<div class="scale-box-head"><strong>Potes DELE</strong><span class="mono-tag">Maior proteína</span></div>' +
+          "<ul><li><strong>Almoço:</strong> " + eleAlmoco + "</li><li><strong>Jantar:</strong> " + eleJantar + "</li></ul>" +
+        "</div>" +
+        '<div class="scale-box">' +
+          '<div class="scale-box-head"><strong>Potes DELA</strong><span class="mono-tag">Resistência</span></div>' +
+          "<ul><li><strong>Almoço:</strong> " + elaAlmoco + "</li><li><strong>Jantar:</strong> " + elaJantar + "</li></ul>" +
+        "</div>";
     }
 
     var fridgePotes = Math.min(totalPotes, 8);
@@ -1457,7 +1564,7 @@
       reader.onload = function (ev) {
         try {
           var parsed = JSON.parse(ev.target.result);
-          localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(parsed));
+          localStorage.setItem(STORAGE_KEY_V3, JSON.stringify(parsed));
           state = loadState();
           applyTheme();
           updateHeaderSummary();
@@ -1788,6 +1895,15 @@
       renderMeals();
     });
 
+    document.getElementById("diet-bean-segmented").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-bean]");
+      if (!btn) return;
+      state.beanMode = btn.getAttribute("data-bean");
+      saveState();
+      renderMeals();
+      renderMealPrepTab();
+    });
+
     document.getElementById("btn-reset-today-meals").addEventListener("click", function () {
       state.mealsDoneToday = {};
       state.waterMl = { ele: 0, ela: 0 };
@@ -1879,7 +1995,7 @@
     });
 
     document.getElementById("btn-shuffle-week").addEventListener("click", function () {
-      var lunches = ["Frango desfiado + arroz/feijão", "Acém moído + arroz/feijão", "Lombo suíno + arroz/feijão"];
+      var lunches = ["Frango desfiado + arroz e legumes", "Acém moído + arroz e legumes", "Lombo suíno + arroz e legumes"];
       var dinners = ["Acém moído + mandioca", "Frango desfiado + macarrão", "Lombo suíno + arroz/feijão", "Frango desfiado + mandioca", "Acém moído + macarrão"];
       for (var i = 0; i < 6; i++) {
         state.weeklyPlan[i].lunch = lunches[Math.floor(Math.random() * lunches.length)];

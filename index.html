@@ -28,7 +28,7 @@
         <nav class="main-tabs" aria-label="Navegação principal">
           <button type="button" class="tab-btn is-active" data-tab="compras" id="tab-btn-compras">
             <span>Compras</span>
-            <span class="tab-badge mono" id="tab-badge-compras">0/36</span>
+            <span class="tab-badge mono" id="tab-badge-compras">0/35</span>
           </button>
           <button type="button" class="tab-btn" data-tab="dieta" id="tab-btn-dieta">
             <span>Cardápio</span>
@@ -78,7 +78,7 @@
         </div>
         <div class="ribbon-item">
           <span class="ribbon-label mono">BASE MENSAL (30D)</span>
-          <strong class="ribbon-val">R$ 998,55 / casal</strong>
+          <strong class="ribbon-val">R$ 986,50 / casal</strong>
         </div>
         <div class="ribbon-item">
           <span class="ribbon-label mono">CONSISTÊNCIA</span>
@@ -227,6 +227,11 @@
               <button type="button" class="seg-btn is-active" data-weight="cooked">Peso pronto</button>
               <button type="button" class="seg-btn" data-weight="raw">Cru</button>
             </div>
+            <div class="segmented-sm" role="group" aria-label="Feijão" id="diet-bean-segmented">
+              <button type="button" class="seg-btn is-active" data-bean="sem_feijao">Sem feijão</button>
+              <button type="button" class="seg-btn" data-bean="lentilha">Lentilha</button>
+              <button type="button" class="seg-btn" data-bean="feijao">Com feijão</button>
+            </div>
           </div>
           <div class="diet-toolbar-right">
             <span class="diet-today-summary mono" id="diet-today-summary"></span>
@@ -368,8 +373,41 @@
         </div>
 
         <div class="box">
+          <h3 class="section-subtitle" style="margin-bottom: 10px;">Como esquentar sem micro-ondas</h3>
+          <div class="prep-tools-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+            <div class="scale-box">
+              <div class="scale-box-head">
+                <strong>Frigideira tampada</strong>
+                <span class="mono-tag">4 a 5 min</span>
+              </div>
+              <p class="page-sub" style="margin-top:0;">
+                Despeje a marmita descongelada na frigideira, adicione 2 a 3 colheres de sopa de água, tampe e aqueça em fogo baixo. O vapor solta o arroz sem ressecar o frango.
+              </p>
+            </div>
+            <div class="scale-box">
+              <div class="scale-box-head">
+                <strong>Air fryer</strong>
+                <span class="mono-tag">6 a 8 min</span>
+              </div>
+              <p class="page-sub" style="margin-top:0;">
+                Passe para refratário de vidro, silicone ou alumínio (nunca plástico), pingue 1 a 2 colheres de água e cubra bem com papel-alumínio preso nas bordas. Aqueça a 160 °C por 6-8 min (ou 150 °C por 12-15 min se congelado).
+              </p>
+            </div>
+            <div class="scale-box">
+              <div class="scale-box-head">
+                <strong>Banho-maria / trabalho</strong>
+                <span class="mono-tag">8 a 10 min</span>
+              </div>
+              <p class="page-sub" style="margin-top:0;">
+                Em casa, apoie um pote de vidro ou alumínio destampado em panela com 2 dedos de água tampada. No trabalho, use marmita elétrica ou pote térmico aquecido de manhã.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="box">
           <h3 class="section-subtitle" style="margin-bottom: 12px;">Pesagem na balança (alimento pronto)</h3>
-          <div class="scale-labels-grid">
+          <div class="scale-labels-grid" id="scale-labels-grid">
             <div class="scale-box">
               <div class="scale-box-head">
                 <strong>Potes DELE</strong>
@@ -424,7 +462,7 @@
     <div class="sticky-cart-bar" id="sticky-cart-bar">
       <div class="container sticky-cart-inner">
         <div class="sticky-cart-info">
-          <span class="mono accent-text" id="sticky-count">0/36 no carrinho</span>
+          <span class="mono accent-text" id="sticky-count">0/35 no carrinho</span>
           <span class="sticky-amounts">
             No carrinho: <strong class="mono accent-text" id="sticky-in-cart">R$ 0,00</strong>
             <span class="sticky-sep">·</span>
