@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1d5c42" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Rotina &amp; Mercado · Ji-Paraná</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-brand">
+          <span class="brand-title">Rotina &amp; Mercado</span>
+          <span class="brand-location mono">JI-PARANÁ, RO</span>
+        </div>
+
+        <nav class="main-tabs" aria-label="Navegação principal">
+          <button type="button" class="tab-btn is-active" data-tab="compras" id="tab-btn-compras">
+            <span>Compras</span>
+            <span class="tab-badge mono" id="tab-badge-compras">0/36</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="dieta" id="tab-btn-dieta">
+            <span>Cardápio</span>
+            <span class="tab-badge mono" id="tab-badge-dieta">0/4</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="semana" id="tab-btn-semana">
+            <span>Semana</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="marmitas" id="tab-btn-marmitas">
+            <span>Marmitas</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="mercados" id="tab-btn-mercados">
+            <span>Mercados</span>
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-theme" title="Alternar tema">
+            <span id="theme-label">Escuro</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-export-backup" title="Exportar backup JSON">
+            Backup
+          </button>
+          <label class="btn btn-ghost btn-sm file-upload-btn" title="Importar backup JSON">
+            Importar
+            <input type="file" id="input-import-backup" accept=".json,application/json" hidden />
+          </label>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-print" title="Imprimir">
+            Imprimir
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-whatsapp-header" title="Copiar lista formatada">
+            Copiar lista
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="summary-ribbon">
+      <div class="container summary-ribbon-inner">
+        <div class="ribbon-item">
+          <span class="ribbon-label mono">ELE · 1,94M · EMAGRECER</span>
+          <strong class="ribbon-val" id="hero-ele-summary">120 kg -> Meta 98 kg · 2.530 kcal</strong>
+        </div>
+        <div class="ribbon-item">
+          <span class="ribbon-label mono">ELA · 1,61M · RESISTÊNCIA</span>
+          <strong class="ribbon-val" id="hero-ela-summary">62 kg · 2.010 kcal</strong>
+        </div>
+        <div class="ribbon-item">
+          <span class="ribbon-label mono">BASE MENSAL (30D)</span>
+          <strong class="ribbon-val">R$ 998,55 / casal</strong>
+        </div>
+        <div class="ribbon-item">
+          <span class="ribbon-label mono">CONSISTÊNCIA</span>
+          <strong class="ribbon-val mono" id="header-streak-badge">0 dias seguidos</strong>
+        </div>
+        <div class="ribbon-item">
+          <span class="ribbon-label mono">COMPRA ATUAL</span>
+          <strong class="ribbon-val mono accent-text" id="hero-selected-total">R$ 0,00</strong>
+        </div>
+      </div>
+    </div>
+
+    <main class="container main-content">
+      <section class="tab-panel is-active" id="panel-compras" aria-labelledby="tab-btn-compras">
+        <div class="panel-header-row">
+          <div>
+            <h1 class="page-title">Lista e orçamento</h1>
+            <p class="page-sub">
+              Marque os itens no carrinho, desconte o que já tem na despensa e ajuste preços direto da prateleira.
+            </p>
+          </div>
+          <div class="controls-right-cluster">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-focus-mode" title="Simplifica a tela para usar com uma mão no mercado">
+              Modo corredor
+            </button>
+            <div class="period-segmented" role="group" aria-label="Período da lista" id="period-segmented"></div>
+          </div>
+        </div>
+
+        <div class="toggles-strip">
+          <label class="toggle-check">
+            <input type="checkbox" id="toggle-kitchen" checked />
+            <span>Básico de cozinha (café, óleo, sal, temperos)</span>
+          </label>
+          <label class="toggle-check">
+            <input type="checkbox" id="toggle-movein" checked />
+            <span>Kit mudança (+R$ 185 únicos: limpeza, higiene, potes)</span>
+          </label>
+          <label class="toggle-check">
+            <input type="checkbox" id="toggle-move-checked" />
+            <span>Mover marcados para o fim</span>
+          </label>
+        </div>
+
+        <div class="ledger-grid">
+          <div class="ledger-cell">
+            <span class="ledger-label mono">TOTAL A COMPRAR</span>
+            <strong class="ledger-val mono" id="kpi-total">R$ 0,00</strong>
+            <span class="ledger-sub" id="kpi-total-breakdown">Comida: R$ 0,00 · Mudança: R$ 0,00</span>
+          </div>
+          <div class="ledger-cell ledger-cell-accent">
+            <span class="ledger-label mono">NO CARRINHO (<span id="kpi-checked-count">0/0</span>)</span>
+            <strong class="ledger-val mono accent-text" id="kpi-in-cart">R$ 0,00</strong>
+            <div class="mini-progress-track">
+              <div class="mini-progress-fill" id="kpi-cart-progress" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="ledger-cell">
+            <span class="ledger-label mono">FALTA PEGAR</span>
+            <strong class="ledger-val mono" id="kpi-remaining">R$ 0,00</strong>
+            <span class="ledger-sub" id="kpi-remaining-count">0 itens restantes</span>
+          </div>
+          <div class="ledger-cell">
+            <div class="ledger-budget-head">
+              <span class="ledger-label mono">TETO DE GASTO</span>
+              <label class="budget-input-wrap">
+                <span class="mono">R$</span>
+                <input type="number" id="input-budget-cap" min="50" step="10" aria-label="Teto de orçamento em reais" />
+              </label>
+            </div>
+            <strong class="ledger-val mono" id="kpi-budget-status">Dentro do teto</strong>
+            <span class="ledger-sub" id="kpi-price-diff">Preços na média de Ji-Paraná</span>
+          </div>
+        </div>
+
+        <div class="box breakdown-box" id="budget-breakdown-card">
+          <div class="breakdown-head">
+            <span class="breakdown-title">Divisão por categoria (clique para filtrar)</span>
+            <span class="pantry-saved-note mono hidden" id="pantry-saved-badge">R$ 0,00 já tem em casa</span>
+          </div>
+          <div class="stacked-bar" id="budget-stacked-bar"></div>
+          <div class="stacked-legend" id="budget-stacked-legend"></div>
+        </div>
+
+        <div class="market-pills-bar" id="market-filter-bar" role="group" aria-label="Filtrar por mercado em Ji-Paraná"></div>
+
+        <div class="toolbar-row">
+          <div class="search-box">
+            <svg class="search-icon ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="input-search" placeholder="Buscar item (ex.: frango, ovo, cuscuz, sabão)..." />
+          </div>
+          <select id="select-status" class="select-control select-sm" aria-label="Filtrar por status">
+            <option value="all">Todos os status</option>
+            <option value="pending">Falta pegar</option>
+            <option value="checked">No carrinho</option>
+            <option value="pantry">Em casa</option>
+          </select>
+          <select id="select-category" class="select-control" aria-label="Filtrar por categoria">
+            <option value="all">Todas as categorias</option>
+          </select>
+          <select id="select-sort" class="select-control select-sm" aria-label="Ordenar lista">
+            <option value="category">Ordem: Categoria</option>
+            <option value="market">Ordem: Local</option>
+            <option value="price_desc">Ordem: Maior valor</option>
+            <option value="price_asc">Ordem: Menor valor</option>
+          </select>
+        </div>
+
+        <div class="toolbar-actions-row">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-open-add-modal">+ Adicionar item</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-open-compare-modal">Comparar R$/kg</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-save-history">Registrar compra</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-checked">Limpar carrinho</button>
+          <button type="button" class="btn btn-danger-ghost btn-sm" id="btn-reset-list">Restaurar padrão</button>
+        </div>
+
+        <p class="editorial-note hidden" id="banner-weekly-fresh">
+          <strong>Compra fracionada:</strong> em 18 ou 30 dias, itens marcados como <em>Compra semanal</em> mostram o total do período, mas devem ser comprados toda semana na feira ou no açougue.
+        </p>
+
+        <div id="shopping-list-container" class="shopping-groups-stack"></div>
+
+        <div class="box history-card" id="purchase-history-card">
+          <div class="history-head">
+            <div>
+              <h3 class="section-subtitle">Histórico de compras registradas</h3>
+              <p class="page-sub">Registre o valor gasto ao passar no caixa para acompanhar o acumulado do mês.</p>
+            </div>
+            <strong class="mono accent-text" id="history-month-total">Acumulado: R$ 0,00</strong>
+          </div>
+          <div id="purchase-history-list" class="history-list"></div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-dieta" aria-labelledby="tab-btn-dieta">
+        <div class="profiles-grid" id="profiles-grid"></div>
+
+        <div class="box diet-toolbar-box">
+          <div class="diet-toolbar-left">
+            <div class="segmented-sm" role="group" aria-label="Visualização" id="diet-view-segmented">
+              <button type="button" class="seg-btn is-active" data-view="both">Lado a lado</button>
+              <button type="button" class="seg-btn" data-view="ele">Só ele</button>
+              <button type="button" class="seg-btn" data-view="ela">Só ela</button>
+            </div>
+            <div class="segmented-sm" role="group" aria-label="Pesagem" id="diet-weight-segmented">
+              <button type="button" class="seg-btn is-active" data-weight="cooked">Peso pronto</button>
+              <button type="button" class="seg-btn" data-weight="raw">Cru</button>
+            </div>
+          </div>
+          <div class="diet-toolbar-right">
+            <span class="diet-today-summary mono" id="diet-today-summary"></span>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-today-meals">Novo dia</button>
+          </div>
+        </div>
+
+        <div class="meals-grid" id="meals-container"></div>
+
+        <div class="box recipes-section-box">
+          <div class="recipes-head">
+            <h3 class="section-subtitle">Receitas rápidas com os itens da lista</h3>
+            <p class="page-sub">Clique em uma linha para abrir o modo de preparo.</p>
+          </div>
+          <div class="recipes-list" id="recipes-grid"></div>
+        </div>
+
+        <p class="editorial-note">
+          <strong>Refeição livre da semana:</strong> uma refeição livre moderada na semana (sábado à noite, por exemplo) ajuda a sustentar a rotina sem comprometer o déficit semanal.
+        </p>
+      </section>
+
+      <section class="tab-panel" id="panel-semana" aria-labelledby="tab-btn-semana">
+        <div class="box streak-banner-box">
+          <div>
+            <h2 class="section-subtitle">Semana e evolução</h2>
+            <p class="page-sub">Varie os pratos de segunda a domingo e acompanhe o peso ao longo das semanas.</p>
+          </div>
+          <div class="streak-actions">
+            <div class="streak-counter">
+              <span class="mono">DIAS SEGUIDOS</span>
+              <strong class="mono accent-text" id="streak-days-count">0 dias</strong>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-add-streak-day">+1 dia concluído</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-streak">Zerar</button>
+          </div>
+        </div>
+
+        <div class="evolution-grid">
+          <div class="box">
+            <div class="evo-head">
+              <div>
+                <h3 class="section-subtitle">Evolução do peso</h3>
+                <p class="page-sub">Uma pesagem semanal, preferencialmente em jejum.</p>
+              </div>
+              <div class="evo-legend mono">
+                <span class="legend-dot legend-ele">Ele</span>
+                <span class="legend-dot legend-ela">Ela</span>
+              </div>
+            </div>
+            <div class="weight-chart-wrap" id="weight-chart-wrap"></div>
+          </div>
+
+          <div class="box">
+            <h3 class="section-subtitle">Registrar pesagem</h3>
+            <form id="form-add-weight" class="weight-form">
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="weight-person">Pessoa</label>
+                  <select id="weight-person">
+                    <option value="ele">Você (Marido)</option>
+                    <option value="ela">Esposa</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="weight-date">Data</label>
+                  <input type="date" id="weight-date" required />
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="weight-value">Peso (kg)</label>
+                  <input type="number" id="weight-value" step="0.1" min="35" max="250" placeholder="118.5" required />
+                </div>
+                <div class="form-field form-field-btn">
+                  <label>&nbsp;</label>
+                  <button type="submit" class="btn btn-primary btn-sm">Salvar peso</button>
+                </div>
+              </div>
+            </form>
+            <div class="weight-log-list" id="weight-log-list"></div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="weekly-head">
+            <div>
+              <h3 class="section-subtitle">Cardápio da semana (segunda a domingo)</h3>
+              <p class="page-sub">Troque o prato de qualquer dia ou gere uma combinação diferente.</p>
+            </div>
+            <div class="weekly-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-shuffle-week">Variar semana</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-week">Padrão</button>
+            </div>
+          </div>
+          <div class="weekly-grid" id="weekly-plan-grid"></div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-marmitas" aria-labelledby="tab-btn-marmitas">
+        <div class="box">
+          <div class="panel-header-row" style="margin-bottom: 14px;">
+            <div>
+              <h2 class="section-subtitle">Preparo das marmitas (1h30)</h2>
+              <p class="page-sub">Escolha a quantidade de dias para calcular os pesos crus na panela.</p>
+            </div>
+            <div class="segmented-sm" id="prep-days-segmented" role="group" aria-label="Dias de marmita">
+              <button type="button" class="seg-btn" data-days="3">3 dias (12 potes)</button>
+              <button type="button" class="seg-btn is-active" data-days="5">5 dias (20 potes)</button>
+              <button type="button" class="seg-btn" data-days="7">7 dias (28 potes)</button>
+            </div>
+          </div>
+          <div class="prep-calc-grid" id="prep-calc-grid"></div>
+        </div>
+
+        <div class="prep-tools-grid">
+          <div class="box timer-card">
+            <h3 class="section-subtitle">Cronômetro de cozinha</h3>
+            <div class="timer-display mono" id="kitchen-timer-display">20:00</div>
+            <div class="timer-presets">
+              <button type="button" class="opt-pill" data-timer-min="10">10 min (Ovos)</button>
+              <button type="button" class="opt-pill" data-timer-min="15">15 min (Legumes/Lombo)</button>
+              <button type="button" class="opt-pill" data-timer-min="20">20 min (Frango pressão)</button>
+              <button type="button" class="opt-pill" data-timer-min="90">90 min (Completo)</button>
+            </div>
+            <div class="timer-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-timer-toggle">Iniciar</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-timer-reset">Zerar</button>
+            </div>
+          </div>
+
+          <div class="box storage-map-card">
+            <h3 class="section-subtitle">Geladeira e freezer</h3>
+            <div class="storage-split" id="storage-split-grid"></div>
+            <p class="storage-tip">
+              Na noite anterior, passe os potes do dia seguinte do freezer para a parte baixa da geladeira para descongelar devagar.
+            </p>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3 class="section-subtitle" style="margin-bottom: 12px;">Pesagem na balança (alimento pronto)</h3>
+          <div class="scale-labels-grid">
+            <div class="scale-box">
+              <div class="scale-box-head">
+                <strong>Potes DELE</strong>
+                <span class="mono-tag">Maior proteína</span>
+              </div>
+              <ul>
+                <li><strong>Almoço:</strong> 200g arroz + 120g feijão + <strong>160g carne/frango</strong> + 150g legumes</li>
+                <li><strong>Jantar:</strong> 180g arroz + 100g feijão <em>(ou 220g mandioca / 180g macarrão)</em> + <strong>150g carne/frango</strong> + 150g legumes</li>
+              </ul>
+            </div>
+            <div class="scale-box">
+              <div class="scale-box-head">
+                <strong>Potes DELA</strong>
+                <span class="mono-tag">Resistência</span>
+              </div>
+              <ul>
+                <li><strong>Almoço:</strong> 160g arroz + 100g feijão + <strong>100g carne/frango</strong> + 120g legumes</li>
+                <li><strong>Jantar:</strong> 150g arroz + 80g feijão <em>(ou 180g mandioca / 170g macarrão)</em> + <strong>90g carne/frango</strong> + 120g legumes</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="prep-checklist-head">
+            <div>
+              <h3 class="section-subtitle">Ordem de preparo (1h30 no domingo)</h3>
+              <p class="page-sub">Marque cada etapa conforme for concluindo.</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-prep-steps">Desmarcar etapas</button>
+          </div>
+          <div class="prep-steps-list" id="prep-steps-list"></div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-mercados" aria-labelledby="tab-btn-mercados">
+        <div class="box today-jiparana-box" id="today-jiparana-card"></div>
+
+        <div class="panel-header-row">
+          <div>
+            <h2 class="page-title">Onde comprar em Ji-Paraná</h2>
+            <p class="page-sub">
+              Secos e ovos no atacarejo, carnes em dia de oferta e hortifrúti direto das feiras reduzem bastante a conta do mês.
+            </p>
+          </div>
+        </div>
+
+        <div class="markets-directory-grid" id="markets-directory-grid"></div>
+      </section>
+    </main>
+
+    <div class="sticky-cart-bar" id="sticky-cart-bar">
+      <div class="container sticky-cart-inner">
+        <div class="sticky-cart-info">
+          <span class="mono accent-text" id="sticky-count">0/36 no carrinho</span>
+          <span class="sticky-amounts">
+            No carrinho: <strong class="mono accent-text" id="sticky-in-cart">R$ 0,00</strong>
+            <span class="sticky-sep">·</span>
+            Total: <strong class="mono" id="sticky-total">R$ 0,00</strong>
+          </span>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-whatsapp-sticky">
+          Copiar lista
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-bottom-nav" aria-label="Navegação mobile">
+      <button type="button" class="mob-nav-btn is-active" data-tab="compras">
+        <svg class="mob-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span>Compras</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-tab="dieta">
+        <svg class="mob-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+        <span>Cardápio</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-tab="semana">
+        <svg class="mob-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Semana</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-tab="marmitas">
+        <svg class="mob-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        <span>Marmitas</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-tab="mercados">
+        <svg class="mob-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Mercados</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-add-item" role="dialog" aria-modal="true" aria-labelledby="modal-add-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-add-title">Adicionar item na lista</h3>
+        <button type="button" class="btn-icon" id="btn-close-modal" aria-label="Fechar">×</button>
+      </div>
+
+      <form id="form-add-item" class="modal-form">
+        <div class="form-field">
+          <label for="new-item-name">Nome do item *</label>
+          <input type="text" id="new-item-name" required placeholder="Ex.: Vassoura, Tambaqui, Banana prata..." />
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="new-item-category">Categoria</label>
+            <select id="new-item-category"></select>
+          </div>
+          <div class="form-field">
+            <label for="new-item-market">Local</label>
+            <select id="new-item-market"></select>
+          </div>
+        </div>
+        <div class="form-row-3">
+          <div class="form-field">
+            <label for="new-item-qty">Quantidade</label>
+            <input type="number" id="new-item-qty" min="0.1" step="0.1" value="1" required />
+          </div>
+          <div class="form-field">
+            <label for="new-item-unit">Unidade</label>
+            <input type="text" id="new-item-unit" value="un" placeholder="kg, un, pct, L" required />
+          </div>
+          <div class="form-field">
+            <label for="new-item-price">Preço unit. (R$)</label>
+            <input type="number" id="new-item-price" min="0" step="0.01" value="10.00" required />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="new-item-note">Observação (opcional)</label>
+          <input type="text" id="new-item-note" placeholder="Ex.: Comprar só se estiver em oferta" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="btn-cancel-modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Adicionar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-compare" role="dialog" aria-modal="true" aria-labelledby="modal-compare-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-compare-title">Comparar preço por kg ou litro</h3>
+        <button type="button" class="btn-icon" id="btn-close-compare" aria-label="Fechar">×</button>
+      </div>
+      <p class="page-sub" style="margin-bottom: 12px;">
+        Compare embalagens de tamanhos diferentes na prateleira.
+      </p>
+      <div class="compare-grid">
+        <div class="compare-box">
+          <strong>Opção A</strong>
+          <div class="form-field">
+            <label for="cmp-a-qty">Peso/Volume (g ou ml)</label>
+            <input type="number" id="cmp-a-qty" value="800" min="1" step="10" />
+          </div>
+          <div class="form-field">
+            <label for="cmp-a-price">Preço (R$)</label>
+            <input type="number" id="cmp-a-price" value="11.90" min="0.01" step="0.10" />
+          </div>
+          <div class="compare-unit-res mono" id="cmp-a-res">R$ 14,88 / kg</div>
+        </div>
+        <div class="compare-box">
+          <strong>Opção B</strong>
+          <div class="form-field">
+            <label for="cmp-b-qty">Peso/Volume (g ou ml)</label>
+            <input type="number" id="cmp-b-qty" value="2000" min="1" step="10" />
+          </div>
+          <div class="form-field">
+            <label for="cmp-b-price">Preço (R$)</label>
+            <input type="number" id="cmp-b-price" value="25.00" min="0.01" step="0.10" />
+          </div>
+          <div class="compare-unit-res mono" id="cmp-b-res">R$ 12,50 / kg</div>
+        </div>
+      </div>
+      <div class="compare-verdict" id="cmp-verdict"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
