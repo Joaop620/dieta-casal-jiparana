@@ -19,20 +19,20 @@ window.DIETA_DATA = {
       goalTitle: "Emagrecer preservando massa magra",
       paceNote: "Perda estimada: 0,8 a 1,0 kg/semana",
       tdeeKcal: 3500,
-      targetKcal: 2530,
-      deficitOrBalance: "Déficit ~970 kcal/dia",
+      targetKcal: 2515,
+      deficitOrBalance: "Déficit ~985 kcal/dia",
       macros: {
-        protein: 162,
-        carbs: 298,
-        fat: 67
+        protein: 175,
+        carbs: 295,
+        fat: 68
       },
       waterTargetMl: 4500,
       waterNote: "4,2 a 4,8 L/dia"
     },
     ela: {
       id: "ela",
-      name: "Esposa",
-      shortName: "Ela",
+      name: "Lua",
+      shortName: "Lua",
       age: 25,
       heightCm: 161,
       initialWeightKg: 62,
@@ -40,12 +40,12 @@ window.DIETA_DATA = {
       goalTitle: "Manter peso e ganhar resistência",
       paceNote: "Reserva de carboidratos p/ cardio e treino",
       tdeeKcal: 2080,
-      targetKcal: 2010,
-      deficitOrBalance: "Manutenção ativa",
+      targetKcal: 1750,
+      deficitOrBalance: "Manutenção enxuta",
       macros: {
-        protein: 104,
-        carbs: 263,
-        fat: 54
+        protein: 115,
+        carbs: 215,
+        fat: 47
       },
       waterTargetMl: 2500,
       waterNote: "2,2 a 2,5 L/dia (+500 ml no treino)"
@@ -183,8 +183,8 @@ window.DIETA_DATA = {
           id: "cafe_cuscuz",
           label: "Cuscuz + ovos",
           ele: {
-            kcal: 575,
-            protein: 24,
+            kcal: 560,
+            protein: 25,
             cooked: [
               "150g cuscuz de milho pronto",
               "3 ovos mexidos",
@@ -199,18 +199,18 @@ window.DIETA_DATA = {
             ]
           },
           ela: {
-            kcal: 460,
+            kcal: 375,
             protein: 16,
             cooked: [
-              "130g cuscuz de milho pronto",
+              "100g cuscuz de milho pronto",
               "2 ovos mexidos",
-              "1 banana ou fatia de mamão (100g)",
+              "1 banana pequena (70g) ou 100g mamão",
               "Café puro ou c/ adoçante"
             ],
             raw: [
-              "65g flocão de milho seco + água e sal",
+              "45g flocão de milho seco + água e sal",
               "2 ovos inteiros",
-              "1 banana ou mamão (100g)",
+              "1 banana pequena (70g) ou mamão (100g)",
               "Café coado s/ açúcar"
             ]
           }
@@ -219,12 +219,12 @@ window.DIETA_DATA = {
           id: "cafe_pao",
           label: "Pão + ovos",
           ele: {
-            kcal: 545,
-            protein: 24,
+            kcal: 470,
+            protein: 25,
             cooked: [
               "2 fatias de pão de forma (50g)",
               "3 ovos mexidos",
-              "1 banana (100g)",
+              "1 banana média (100g)",
               "Café s/ açúcar"
             ],
             raw: [
@@ -235,18 +235,18 @@ window.DIETA_DATA = {
             ]
           },
           ela: {
-            kcal: 435,
-            protein: 17,
+            kcal: 355,
+            protein: 18,
             cooked: [
               "2 fatias de pão de forma (50g)",
               "2 ovos mexidos",
-              "1 banana ou mamão (100g)",
+              "1 banana pequena (70g) ou 100g mamão",
               "Café s/ açúcar"
             ],
             raw: [
               "2 fatias de pão de forma",
               "2 ovos inteiros mexidos",
-              "1 fruta (100g)",
+              "1 fruta pequena (70g banana ou 100g mamão)",
               "Café coado s/ açúcar"
             ]
           }
@@ -255,10 +255,10 @@ window.DIETA_DATA = {
           id: "cafe_panqueca",
           label: "Panqueca de aveia",
           ele: {
-            kcal: 550,
-            protein: 23,
+            kcal: 465,
+            protein: 24,
             cooked: [
-              "Panqueca de 3 ovos + 30g aveia + 1 banana amassada",
+              "Panqueca de 3 ovos + 30g aveia + 1 banana (100g)",
               "Café puro ou c/ adoçante"
             ],
             raw: [
@@ -267,14 +267,14 @@ window.DIETA_DATA = {
             ]
           },
           ela: {
-            kcal: 425,
+            kcal: 320,
             protein: 16,
             cooked: [
-              "Panqueca de 2 ovos + 25g aveia + 1 banana amassada",
+              "Panqueca de 2 ovos + 20g aveia + 1 banana pequena (70g)",
               "Café puro ou c/ adoçante"
             ],
             raw: [
-              "2 ovos + 25g aveia em flocos + 1 banana amassada na frigideira",
+              "2 ovos + 20g aveia em flocos + 1 banana pequena amassada na frigideira",
               "Café coado s/ açúcar"
             ]
           }
@@ -292,8 +292,8 @@ window.DIETA_DATA = {
           id: "almoco_frango",
           label: "Frango desfiado",
           ele: {
-            kcal: 715,
-            protein: 56,
+            kcal: 705,
+            protein: 66,
             cooked: [
               "260g arroz cozido",
               "180g peito de frango desfiado",
@@ -306,16 +306,16 @@ window.DIETA_DATA = {
             ]
           },
           ela: {
-            kcal: 525,
-            protein: 37,
+            kcal: 450,
+            protein: 40,
             cooked: [
-              "210g arroz cozido",
-              "115g peito de frango desfiado",
+              "160g arroz cozido",
+              "110g peito de frango desfiado",
               "120g legumes/salada"
             ],
             raw: [
-              "~80g arroz cru",
-              "~150g peito de frango cru",
+              "~60g arroz cru",
+              "~145g peito de frango cru",
               "~145g legumes crus variados"
             ]
           }
@@ -324,8 +324,8 @@ window.DIETA_DATA = {
           id: "almoco_acem",
           label: "Acém moído",
           ele: {
-            kcal: 745,
-            protein: 52,
+            kcal: 795,
+            protein: 57,
             cooked: [
               "260g arroz cozido",
               "180g acém limpo moído refogado",
@@ -338,16 +338,16 @@ window.DIETA_DATA = {
             ]
           },
           ela: {
-            kcal: 545,
+            kcal: 505,
             protein: 35,
             cooked: [
-              "210g arroz cozido",
-              "115g acém limpo moído refogado",
+              "160g arroz cozido",
+              "110g acém limpo moído refogado",
               "120g legumes/salada"
             ],
             raw: [
-              "~80g arroz cru",
-              "~150g acém bovino limpo moído cru",
+              "~60g arroz cru",
+              "~145g acém bovino limpo moído cru",
               "~145g legumes crus variados"
             ]
           }
@@ -356,8 +356,8 @@ window.DIETA_DATA = {
           id: "almoco_lombo",
           label: "Lombo suíno",
           ele: {
-            kcal: 730,
-            protein: 54,
+            kcal: 765,
+            protein: 62,
             cooked: [
               "260g arroz cozido",
               "180g lombo suíno assado em fatias",
@@ -370,16 +370,16 @@ window.DIETA_DATA = {
             ]
           },
           ela: {
-            kcal: 530,
-            protein: 36,
+            kcal: 485,
+            protein: 38,
             cooked: [
-              "210g arroz cozido",
-              "115g lombo suíno assado",
+              "160g arroz cozido",
+              "110g lombo suíno assado",
               "120g legumes/salada"
             ],
             raw: [
-              "~80g arroz cru",
-              "~150g lombo suíno limpo cru",
+              "~60g arroz cru",
+              "~145g lombo suíno limpo cru",
               "~145g legumes crus variados"
             ]
           }
@@ -397,26 +397,26 @@ window.DIETA_DATA = {
           id: "lanche_vitamina",
           label: "Vitamina + ovos",
           ele: {
-            kcal: 605,
-            protein: 30,
+            kcal: 600,
+            protein: 31,
             cooked: [
-              "250ml leite + 40g aveia + 1 banana + 15g amendoim",
+              "250ml leite semidesnatado + 40g aveia + 1 banana (100g) + 15g amendoim",
               "2 ovos cozidos"
             ],
             raw: [
-              "Bater 250ml leite + 40g aveia + 1 banana (100g) + 15g amendoim",
+              "Bater 250ml leite semidesnatado + 40g aveia + 1 banana (100g) + 15g amendoim",
               "2 ovos inteiros cozidos"
             ]
           },
           ela: {
-            kcal: 550,
-            protein: 22,
+            kcal: 445,
+            protein: 21,
             cooked: [
-              "200ml leite + 45g aveia + 1 banana grande + 15g amendoim",
+              "200ml leite semidesnatado + 35g aveia + 1 banana média (90g) + 10g amendoim",
               "1 ovo cozido"
             ],
             raw: [
-              "Bater 200ml leite + 45g aveia + 1 banana grande (120g) + 15g amendoim",
+              "Bater 200ml leite semidesnatado + 35g aveia + 1 banana média (90g) + 10g amendoim",
               "1 ovo inteiro cozido"
             ]
           }
@@ -425,8 +425,8 @@ window.DIETA_DATA = {
           id: "lanche_sanduiche",
           label: "Sanduíche p/ levar",
           ele: {
-            kcal: 560,
-            protein: 34,
+            kcal: 460,
+            protein: 38,
             cooked: [
               "2 fatias pão de forma + 90g frango desfiado",
               "1 banana média (100g) + 15g amendoim"
@@ -437,15 +437,15 @@ window.DIETA_DATA = {
             ]
           },
           ela: {
-            kcal: 430,
-            protein: 24,
+            kcal: 330,
+            protein: 28,
             cooked: [
-              "2 fatias pão de forma + 60g frango desfiado",
-              "1 banana grande (120g)"
+              "2 fatias pão de forma + 70g frango desfiado",
+              "1 banana média (90g)"
             ],
             raw: [
-              "2 fatias pão de forma + ~80g frango cru cozido",
-              "1 banana grande (120g)"
+              "2 fatias pão de forma + ~95g frango cru cozido",
+              "1 banana média (90g)"
             ]
           }
         }
@@ -462,8 +462,8 @@ window.DIETA_DATA = {
           id: "jantar_arroz",
           label: "Arroz e legumes",
           ele: {
-            kcal: 645,
-            protein: 51,
+            kcal: 650,
+            protein: 62,
             cooked: [
               "230g arroz cozido",
               "170g proteína pronta (frango, sobrecoxa s/ pele, lombo ou acém)",
@@ -476,16 +476,16 @@ window.DIETA_DATA = {
             ]
           },
           ela: {
-            kcal: 485,
-            protein: 34,
+            kcal: 430,
+            protein: 39,
             cooked: [
-              "200g arroz cozido",
+              "150g arroz cozido",
               "105g proteína pronta (frango, sobrecoxa s/ pele, lombo ou acém)",
               "120g legumes/salada"
             ],
             raw: [
-              "~76g arroz cru",
-              "~140g carne/frango cru",
+              "~58g arroz cru",
+              "~135g carne/frango cru",
               "~145g legumes crus"
             ]
           }
@@ -494,8 +494,8 @@ window.DIETA_DATA = {
           id: "jantar_mandioca",
           label: "Mandioca / batata-doce",
           ele: {
-            kcal: 640,
-            protein: 50,
+            kcal: 705,
+            protein: 57,
             cooked: [
               "280g mandioca ou batata-doce cozida",
               "170g proteína pronta",
@@ -508,16 +508,16 @@ window.DIETA_DATA = {
             ]
           },
           ela: {
-            kcal: 475,
-            protein: 32,
+            kcal: 465,
+            protein: 35,
             cooked: [
-              "240g mandioca ou batata-doce cozida",
+              "180g mandioca ou batata-doce cozida",
               "105g proteína pronta",
               "120g legumes/salada"
             ],
             raw: [
-              "~260g mandioca descascada ou batata-doce crua",
-              "~140g carne/frango cru",
+              "~195g mandioca descascada ou batata-doce crua",
+              "~135g carne/frango cru",
               "~145g legumes crus"
             ]
           }
@@ -526,8 +526,8 @@ window.DIETA_DATA = {
           id: "jantar_macarrao",
           label: "Macarrão",
           ele: {
-            kcal: 655,
-            protein: 51,
+            kcal: 690,
+            protein: 66,
             cooked: [
               "230g macarrão cozido",
               "170g acém moído refogado ou frango",
@@ -540,16 +540,16 @@ window.DIETA_DATA = {
             ]
           },
           ela: {
-            kcal: 500,
-            protein: 33,
+            kcal: 470,
+            protein: 42,
             cooked: [
-              "210g macarrão cozido",
+              "160g macarrão cozido",
               "105g acém moído ou frango",
               "120g legumes/salada"
             ],
             raw: [
-              "~88g macarrão cru",
-              "~140g acém moído ou frango cru",
+              "~66g macarrão cru",
+              "~135g acém moído ou frango cru",
               "~145g legumes crus"
             ]
           }

@@ -360,9 +360,9 @@
     var elaW = Number(state.weightsKg.ela) || DATA.profiles.ela.initialWeightKg;
 
     document.getElementById("hero-ele-summary").textContent =
-      eleW + " kg -> Meta " + eleTarget + " kg · 2.530 kcal";
+      eleW + " kg -> Meta " + eleTarget + " kg · 2.515 kcal";
     document.getElementById("hero-ela-summary").textContent =
-      elaW + " kg · 2.010 kcal";
+      elaW + " kg · 1.750 kcal";
     document.getElementById("header-streak-badge").textContent =
       state.streakDays + (state.streakDays === 1 ? " dia seguido" : " dias seguidos");
   }
@@ -978,7 +978,7 @@
         boxes.push(buildPortionBox("ele", "Porção DELE"));
       }
       if (state.dietView === "both" || state.dietView === "ela") {
-        boxes.push(buildPortionBox("ela", "Porção DELA"));
+        boxes.push(buildPortionBox("ela", "Porção da Lua"));
       }
 
       return (
@@ -1005,7 +1005,7 @@
 
     document.getElementById("tab-badge-dieta").textContent = doneCount + "/4";
     document.getElementById("diet-today-summary").textContent =
-      "Hoje: " + doneCount + "/4 · Ele " + eleDayKcal + " kcal (" + eleDayP + "g P) | Ela " + elaDayKcal + " kcal (" + elaDayP + "g P)";
+      "Hoje: " + doneCount + "/4 · Ele " + eleDayKcal + " kcal (" + eleDayP + "g P) | Lua " + elaDayKcal + " kcal (" + elaDayP + "g P)";
 
     document.querySelectorAll("#diet-view-segmented .seg-btn").forEach(function (btn) {
       btn.classList.toggle("is-active", btn.getAttribute("data-view") === state.dietView);
@@ -1142,7 +1142,7 @@
       .sort(function (a, b) { return b.date.localeCompare(a.date); });
     list.innerHTML = items
       .map(function (w) {
-        var who = w.person === "ele" ? "Ele" : "Ela";
+        var who = w.person === "ele" ? "Ele" : "Lua";
         return (
           '<div class="weight-log-item">' +
             "<span><strong>" + who + "</strong> · " + escapeHtml(w.date) + "</span>" +
@@ -1268,7 +1268,7 @@
     var calcGrid = document.getElementById("prep-calc-grid");
     if (calcGrid) {
       calcGrid.innerHTML =
-        '<div class="prep-stat"><span>Total de marmitas</span><strong>' + totalPotes + ' potes</strong><small>' + (days * 2) + " dele + " + (days * 2) + " dela</small></div>" +
+        '<div class="prep-stat"><span>Total de marmitas</span><strong>' + totalPotes + ' potes</strong><small>' + (days * 2) + " dele + " + (days * 2) + " da Lua</small></div>" +
         '<div class="prep-stat"><span>Carnes / frango cru</span><strong>' + rawMeatKg.toFixed(1).replace(".", ",") + ' kg</strong><small>' + roundQty(rawMeatKg * 0.6).toFixed(1).replace(".", ",") + " kg frango + " + roundQty(rawMeatKg * 0.4).toFixed(1).replace(".", ",") + " kg acém/lombo</small></div>" +
         '<div class="prep-stat"><span>Arroz cru</span><strong>' + rawRiceKg.toFixed(2).replace(".", ",") + ' kg</strong><small>Rende ~' + roundQty(rawRiceKg * 2.75).toFixed(1).replace(".", ",") + " kg cozido</small></div>" +
         beanStatHtml +
@@ -1288,15 +1288,15 @@
           ? "180g arroz + 100g lentilha <em>(ou 220g mandioca / 180g macarrão)</em> + <strong>150g carne/frango</strong> + 150g legumes"
           : "180g arroz + 100g feijão <em>(ou 220g mandioca / 180g macarrão)</em> + <strong>150g carne/frango</strong> + 150g legumes";
       var elaAlmoco = state.beanMode === "sem_feijao"
-        ? "210g arroz + <strong>115g carne/frango</strong> + 120g legumes (sem feijão)"
+        ? "160g arroz + <strong>110g carne/frango</strong> + 120g legumes (sem feijão)"
         : state.beanMode === "lentilha"
-          ? "160g arroz + 100g lentilha + <strong>100g carne/frango</strong> + 120g legumes"
-          : "160g arroz + 100g feijão + <strong>100g carne/frango</strong> + 120g legumes";
+          ? "130g arroz + 80g lentilha + <strong>100g carne/frango</strong> + 120g legumes"
+          : "130g arroz + 80g feijão + <strong>100g carne/frango</strong> + 120g legumes";
       var elaJantar = state.beanMode === "sem_feijao"
-        ? "200g arroz <em>(ou 240g mandioca / 210g macarrão)</em> + <strong>105g carne/frango</strong> + 120g legumes"
+        ? "150g arroz <em>(ou 180g mandioca / 160g macarrão)</em> + <strong>105g carne/frango</strong> + 120g legumes"
         : state.beanMode === "lentilha"
-          ? "150g arroz + 80g lentilha <em>(ou 180g mandioca / 170g macarrão)</em> + <strong>90g carne/frango</strong> + 120g legumes"
-          : "150g arroz + 80g feijão <em>(ou 180g mandioca / 170g macarrão)</em> + <strong>90g carne/frango</strong> + 120g legumes";
+          ? "125g arroz + 75g lentilha <em>(ou 150g mandioca / 135g macarrão)</em> + <strong>90g carne/frango</strong> + 120g legumes"
+          : "125g arroz + 75g feijão <em>(ou 150g mandioca / 135g macarrão)</em> + <strong>90g carne/frango</strong> + 120g legumes";
 
       scaleEl.innerHTML =
         '<div class="scale-box">' +
@@ -1304,7 +1304,7 @@
           "<ul><li><strong>Almoço:</strong> " + eleAlmoco + "</li><li><strong>Jantar:</strong> " + eleJantar + "</li></ul>" +
         "</div>" +
         '<div class="scale-box">' +
-          '<div class="scale-box-head"><strong>Potes DELA</strong><span class="mono-tag">Resistência</span></div>' +
+          '<div class="scale-box-head"><strong>Potes da Lua</strong><span class="mono-tag">Resistência</span></div>' +
           "<ul><li><strong>Almoço:</strong> " + elaAlmoco + "</li><li><strong>Jantar:</strong> " + elaJantar + "</li></ul>" +
         "</div>";
     }
